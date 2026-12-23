@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="Reframing a customer churn prediction problem to prioritize useful business insight and applicability to new customers."><title>Credit Card Churn Prediction | Haeun Lee</title><link rel="stylesheet" href="../style.css"></head>
+<body class="case-page">
+<header class="header"><div class="nav wrap"><a href="../index.html" class="brand"><span class="mark">HL<span>.</span></span><span>Haeun Lee</span></a><button class="menu" aria-expanded="false" aria-controls="navlinks">Menu</button><nav id="navlinks"><a href="../index.html#work">Projects</a><a href="../index.html#experience">Experience</a><a href="../index.html#about">About</a><a class="contact-nav" href="../index.html#contact">Contact</a></nav></div></header>
+<main><section class="case-hero"><div class="wrap"><a class="case-back" href="../index.html#work">Back to projects</a><div class="case-heading"><div><p class="overline">FINANCE · TEAM PROJECT</p><h1>Credit Card Churn Prediction</h1><p class="case-lead">Reframing a customer churn prediction problem to prioritize useful business insight and applicability to new customers.</p><div class="hero-actions"><a class="button primary" href="https://github.com/stellahaeunlee/CreditCard_User_Classification_With_RandomForest" target="_blank" rel="noopener">View source code</a><a class="button secondary" href="#overview">Read project overview</a></div></div><aside class="case-facts"><h3>Project details</h3><dl><dt>Domain</dt><dd>Finance</dd><dt>Collaboration</dt><dd>Team project</dd><dt>Tools & methods</dt><dd class="tags"><span class="tag">Python</span><span class="tag">Random Forest</span><span class="tag">Classification</span></dd></dl></aside></div></div></section>
+<div class="wrap case-body"><article id="overview" class="case-article source-article"><figure class="source-figure">
+<a href="../assets/p0-0.png" target="_blank" rel="noopener"><img src="../assets/p0-0.png" alt="creditcard v1" width="1033" height="590" loading="lazy"></a>
+</figure>
+<h2 id="project-overview">Project Overview</h2>
+<h3 id="data-overview">Data Overview</h3>
+<ul>
+<li>The dataset consists of individual customer data from a credit card company, covering:
+<ul>
+<li>Credit card usage information (e.g., total transaction amount, revolving balance)</li>
+<li>Demographic attributes (e.g., age, education level, marital status)</li>
+<li>Financial indicators (e.g., credit limit)</li>
+<li>Churn status (a binary categorical variable: Yes/No)</li>
+</ul></li>
+</ul>
+<h3 id="objectives">Objectives</h3>
+<ul>
+<li>Since the dataset includes churn labels, the primary goal was to <b>build a machine learning model capable of predicting whether a customer would churn.</b></li>
+</ul>
+<h4 id="initial-attempt">🔍 Initial Attempt</h4>
+<ul>
+<li>An initial model incorporating <b>all available features</b> was built, but it yielded insights that were either <b>too self-evident</b> or driven by <b>reverse causality</b>, limiting their business value.
+<ul>
+<li>e.g., “Lower total transaction volume or frequency → higher churn risk”: too intuitive.</li>
+<li>“More contact from the credit card company in the past 6 months → higher churn risk”: possibly a result of the company responding to churn signals, suggesting reverse causality.</li>
+</ul></li>
+<li>Moreover, because the model heavily relied on transaction-related features, it was <b>not generalizable to new customers</b> <b>without prior usage history with the company’s credit cards.</b></li>
+</ul>
+<h4 id="refined-objective">🎯 Refined Objective</h4>
+<ul>
+<li>Therefore, our refined objective was to:
+<ol type="1">
+<li>Build a model that captures <b>non-obvious, hard-to-intuit insights.</b></li>
+<li>Ensure the model is <b>applicable to new customers</b> <b>with no prior usage history with the company’s credit cards.</b></li>
+</ol></li>
+</ul>
+<h2 id="modeling-with-random-forest-algorithm">Modeling with Random Forest Algorithm</h2>
+<h3 id="feature-selection"><b>Feature Selection</b></h3>
+<ul>
+<li>Even for newly onboarded customers with no prior transaction history with the company’s credit cards, a total of eight features can still be collected:<br />(Assuming no information is available regarding their transaction behavior with credit cards issued by other companies)
+<ul>
+<li>🔢 <b>Numerical features</b>: <code>Age</code>, <code>Number of Dependents</code>, <code>Number of Company Financial Products</code>, <code>Credit Limit</code></li>
+<li>🏷️ <b>Categorical features</b>: <code>Gender</code>, <code>Marital Status</code>, <code>Education Level</code>, <code>Income Category</code></li>
+</ul></li>
+<li>Categorical features were encoded differently based on their characteristics:
+<ul>
+<li><b>Ordinal Encoding</b> was applied to features with inherent order (<code>Education Level</code>, <code>Income Category</code>).</li>
+<li><b>One-Hot Encoding</b> was applied to nominal features with no inherent order (<code>Gender</code>, <code>Marital Status</code>).</li>
+</ul></li>
+</ul>
+<h3 id="training-random-forest-model">Training Random Forest Model</h3>
+<h4 id="oversampling">Oversampling</h4>
+<div class="source-grid">
+<div class="source-column">
+<ul>
+<li>Due to class imbalance between churned and retained customers (Figure 1), we applied <b>ADASYN</b>, an oversampling technique, during preprocessing (sampling strategy = "minority").</li>
+</ul>
+<h4 id="feature-importance">Feature Importance</h4>
+<ul>
+<li>The resulting feature importances identified by the model were as follows (Figure 2):
+<ol type="1">
+<li><code>Number of Company Financial Products</code></li>
+<li><code>Credit Limit</code></li>
+<li><code>Age</code></li>
+<li><code>Number of Dependents</code></li>
+<li><code>Education Level</code></li>
+<li><code>Income Category</code></li>
+</ol>
+<ul>
+<li><code>Marital status</code> and <code>Gender</code> were found to have relatively lower importance.<br /></li>
+</ul></li>
+</ul>
+</div>
+<div class="source-column">
+<figure class="source-figure">
+<a href="../assets/p0-1.png" target="_blank" rel="noopener"><img src="../assets/p0-1.png" alt="figure1" width="524" height="584" loading="lazy"></a>
+</figure>
+</div>
+<div class="source-column">
+<figure class="source-figure">
+<a href="../assets/p0-2.png" target="_blank" rel="noopener"><img src="../assets/p0-2.png" alt="figure2" width="1082" height="684" loading="lazy"></a>
+</figure>
+</div>
+</div>
+<h2 id="segmenting-credit-card-customers-based-on-model-predictions">Segmenting Credit Card Customers Based on Model Predictions</h2>
+<h3 id="group-definition">Group Definition</h3>
+<div class="source-grid">
+<div class="source-column">
+<ul>
+<li>After applying the trained model to the original dataset, we categorized customers into four groups based on the comparison between predicted and actual churn labels. (Table 1)</li>
+<li><b>Group 1 (Model Group):</b> Customers predicted and observed to remain. This group exhibits stable behavioral patterns. Applicants with similar characteristics may be considered low-risk and thus eligible for approval, based on this group.</li>
+<li><b>Group 2 (Risk Group):</b> Customers who have not churned but were predicted to churn. These individuals may require proactive retention efforts.</li>
+</ul>
+<h3 id="group-characteristic-analysis-method">Group Characteristic Analysis Method</h3>
+<ul>
+<li><p>While the trained model can predict customer churn, we also aimed to extract <b>intuitive, model-agnostic</b> indicators that could help interpret group characteristics more directly. (e.g., “Customers who hold more financial products from the company tend to exhibit more stable usage behavior.”)</p></li>
+<li><p>To support this, we visualized the distribution of model features across the different groups:</p>
+<ul>
+<li>🔢<b> Numerical features</b>: Boxplot with mean line</li>
+<li>🏷️ <b>Categorical features</b>: Stacked bar chart</li>
+</ul></li>
+</ul>
+</div>
+<div class="source-column">
+<figure class="source-figure">
+<a href="../assets/p0-3.png" target="_blank" rel="noopener"><img src="../assets/p0-3.png" alt="table1" width="563" height="400" loading="lazy"></a>
+</figure>
+</div>
+</div>
+<h3 id="analysis-results-numerical-features">Analysis Results: Numerical Features</h3>
+<figure class="source-figure">
+<a href="../assets/p0-4.png" target="_blank" rel="noopener"><img src="../assets/p0-4.png" alt="figure3 6" width="1170" height="978" loading="lazy"></a>
+</figure>
+<div class="legend-swatch">
+<img src="../assets/p0-5.png" alt="blue" width="113" height="38" loading="lazy">
+</div>
+<h4 id="group-1-model-group">Group 1 (Model Group)</h4>
+<ul>
+<li>This group had the <b>highest average number of company financial products</b> and the <b>lowest average number of dependents</b> across all four groups (Figures 3 and 6).</li>
+<li>Excluding Group 3, it also had the <b>highest average credit limit</b> and the <b>lowest average age</b> (Figures 4 and 5). This pattern suggests that within the “retained” segments (Group 1 and Group 2), Group 1 stands out with a higher credit limit and relatively younger age. ➡️ Based on these characteristics, <b>new applicants with similar profiles may be intuitively viewed as low-risk customers</b>.</li>
+</ul>
+<div class="legend-swatch">
+<img src="../assets/p0-6.png" alt="red" width="113" height="38" loading="lazy">
+</div>
+<h4 id="group-2-risk-group">Group 2 (Risk Group)</h4>
+<ul>
+<li>This group showed the <b>most extreme values</b> across all numerical metrics:
+<ul>
+<li><p><b>Highest average age and number of dependents</b> (Figures 5 and 6)</p></li>
+<li><p><b>Lowest average number of company financial products and credit limit</b> (Figures 3 and 4)</p>
+<p>➡️ For retained customers who fall into this profile, <b>preventive measures may be necessary to mitigate churn risk</b>.</p></li>
+</ul></li>
+</ul>
+<h3 id="analysis-results-categorical-variables">Analysis Results: Categorical Variables</h3>
+<figure class="source-figure">
+<a href="../assets/p0-7.png" target="_blank" rel="noopener"><img src="../assets/p0-7.png" alt="figure7 10" width="1302" height="1077" loading="lazy"></a>
+</figure>
+<div class="legend-swatch">
+<img src="../assets/p0-8.png" alt="blue outline" width="118" height="44" loading="lazy">
+</div>
+<h4 id="group-1-model-group-1">Group 1 (Model Group)</h4>
+<ul>
+<li>This group shows the highest proportion of customers with <b>mid-level education</b> (college graduates + current college students) and those in the <b>middle to upper-middle income brackets</b> ($60K–$80K, $60K–$120K). (Figures 7 and 8)</li>
+<li>Proportions in the <b>extreme ends of education and income</b> (e.g., postgraduates/undereducated, high income/low income) tend to be average across the board.</li>
+</ul>
+<div class="legend-swatch">
+<img src="../assets/p0-9.png" alt="red outline" width="118" height="44" loading="lazy">
+</div>
+<h4 id="group-2-risk-group-1">Group 2 (Risk Group)</h4>
+<ul>
+<li><p>In terms of education, this group has the <b>highest share of customers with advanced degrees</b> (PhD + Master's), and the <b>lowest share of those with low education</b> (no degree + high school only). ➡️ Overall, customers in this group can be interpreted as having <b>relatively high educational attainment</b>. (Figure 7)</p></li>
+<li><p>In terms of income, this group has the <b>lowest share of customers in high and upper-middle income brackets</b> (&gt;$120K, &gt;$80K), and the <b>highest share of customers in low and lower-middle brackets</b> (&lt;$40K, &lt;$60K). ➡️ This suggests the group generally has <b>lower income levels</b>. (Figure 8)</p></li>
+</ul>
+</article>
+<aside class="case-side"><h3>On this page</h3><div class="case-toc"><a href="#project-overview">Project Overview</a><a href="#modeling-with-random-forest-algorithm">Modeling with Random Forest Algorithm</a><a href="#segmenting-credit-card-customers-based-on-model-predictions">Segmenting Credit Card Customers Based on Model Predictions</a></div><h3 class="case-related-title">Explore more projects</h3><a href="ecommerce-cohort.html">E-commerce Cohort Analysis</a><a href="retail-seasonality.html">Retail Shopping Seasonality</a><a href="streaming-engagement.html">Streaming User Engagement</a></aside></div>
+<div class="wrap case-bottom"><a href="virtual-playground.html"><small>Previous project</small><strong>Virtual Playground for Kids</strong></a><a href="ecommerce-cohort.html"><small>Next project</small><strong>E-commerce Cohort Analysis</strong></a></div></main>
+<footer><div class="wrap footer"><span>© 2026 Haeun Lee</span><a href="../index.html">Home</a></div></footer><script>const menu=document.querySelector(".menu"),nav=document.querySelector("nav");menu.addEventListener("click",()=>{const active=nav.classList.toggle("open");menu.setAttribute("aria-expanded",String(active))});</script></body></html>

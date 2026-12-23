@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="Exploring how users discover and engage with content through search and recommendations."><title>Streaming User Engagement | Haeun Lee</title><link rel="stylesheet" href="../style.css"></head>
+<body class="case-page">
+<header class="header"><div class="nav wrap"><a href="../index.html" class="brand"><span class="mark">HL<span>.</span></span><span>Haeun Lee</span></a><button class="menu" aria-expanded="false" aria-controls="navlinks">Menu</button><nav id="navlinks"><a href="../index.html#work">Projects</a><a href="../index.html#experience">Experience</a><a href="../index.html#about">About</a><a class="contact-nav" href="../index.html#contact">Contact</a></nav></div></header>
+<main><section class="case-hero"><div class="wrap"><a class="case-back" href="../index.html#work">Back to projects</a><div class="case-heading"><div><p class="overline">MEDIA · PERSONAL PROJECT</p><h1>Streaming User Engagement</h1><p class="case-lead">Exploring how users discover and engage with content through search and recommendations.</p><div class="hero-actions"><a class="button primary" href="https://github.com/stellahaeunlee/OTT_Log_Analysis" target="_blank" rel="noopener">View source code</a><a class="button secondary" href="#overview">Read project overview</a></div></div><aside class="case-facts"><h3>Project details</h3><dl><dt>Domain</dt><dd>Media</dd><dt>Collaboration</dt><dd>Personal project</dd><dt>Tools & methods</dt><dd class="tags"><span class="tag">Python</span><span class="tag">Log Analysis</span><span class="tag">Product Analytics</span></dd></dl></aside></div></div></section>
+<div class="wrap case-body"><article id="overview" class="case-article source-article"><figure class="source-figure">
+<a href="../assets/p3-0.png" target="_blank" rel="noopener"><img src="../assets/p3-0.png" alt="ott v1" width="1033" height="590" loading="lazy"></a>
+</figure>
+<h2 id="project-overview">Project Overview</h2>
+<h3 id="data-overview">Data Overview</h3>
+<ul>
+<li>The dataset contains user interaction logs from an OTT platform, capturing key steps in the <b>content discovery and engagement journey</b>. It includes:
+<ul>
+<li>User context (e.g., country, watching device)</li>
+<li>Whether the content was auto-recommended</li>
+<li>Search-related behavior (e.g., search queries, titles surfaced through search)</li>
+<li>User engagement following recommendations or search results</li>
+<li>Timestamps of each interaction (UTC)</li>
+</ul></li>
+</ul>
+<h3 id="objectives">Objectives</h3>
+<ol type="1">
+<li><b>Clarifying Field Definitions</b>
+<ul>
+<li>The original dataset lacked clear definitions for many fields and values. To ensure proper interpretation, I refined the definitions using a combination of online research and logical inference.</li>
+</ul></li>
+<li><b>Data Preprocessing</b>
+<ul>
+<li>Based on the refined field definitions, I filtered out rows with invalid or unjustifiable null values to maintain data integrity.</li>
+</ul></li>
+<li><b>Multi-dimensional Visualization Design</b>
+<ul>
+<li>
+While the analysis relied primarily on bar charts, I tried to incorporate multiple dimensions within each figure.
+</li>
+<li>
+For example, in Figure 2, bars were grouped by country (x-axis), subdivided by interaction type, and color-coded by discovery path, enabling layered insights in a single plot.
+</li>
+</ul></li>
+<li><b>Extracting Business Insights</b>
+<ul>
+<li>Based on the patterns observed in exploratory visualizations, I drew insights for improving user engagement.</li>
+</ul></li>
+</ol>
+<h2 id="data-preprocessing">Data Preprocessing</h2>
+<figure class="source-figure">
+<a href="../assets/p3-1.png" target="_blank" rel="noopener"><img src="../assets/p3-1.png" alt="table1" width="1499" height="367" loading="lazy"></a>
+</figure>
+<ol type="1">
+<li>As a preliminary check, I performed a simple <b>missing value analysis</b>, which revealed that two fields, <code>Query Typed</code> and <code>Displayed Name</code>, contained null values. These fields appeared to be semantically related to the <code>Section</code> field, which indicates how the result was generated. (Table 1)</li>
+</ol>
+<figure class="source-figure">
+<a href="../assets/p3-2.png" target="_blank" rel="noopener"><img src="../assets/p3-2.png" alt="table2" width="1499" height="457" loading="lazy"></a>
+</figure>
+<ol start="2" type="1">
+<li>The <code>Section</code> field was a categorical variable with three values: <code>Prequery Results</code>, <code>Suggestion Results</code>, and <code>Title Results</code>. However, since these categories were not clearly defined, I <b>clarified their meanings</b> through a combination of online research and logical inference before proceeding with the analysis. (Table 2)</li>
+</ol>
+<figure class="source-figure">
+<a href="../assets/p3-3.png" target="_blank" rel="noopener"><img src="../assets/p3-3.png" alt="table3" width="1499" height="304" loading="lazy"></a>
+</figure>
+<ol start="3" type="1">
+<li>According to the clarified definitions in Table 2, the three cases listed in Table 3 were logically inconsistent, so I <b>removed the corresponding rows from the dataset</b>.
+<ol type="1">
+<li>Case 1 and 2: The user did not type a query (<code>Query Typed</code> = null), but the result was categorized as generated based on user input (<code>Section</code> = <code>Suggestion Results</code> or <code>Title Results</code>).</li>
+<li>Case 3: There was no record of an autocomplete result (<code>Displayed Name</code> = null), yet the result was categorized as system-generated (<code>Section</code> = <code>Suggestion Results</code>).</li>
+</ol></li>
+<li>While not all null values were removed in step 3, I judged that the remaining records were logically acceptable. I proceeded with the analysis using this cleaned dataset.
+<ul>
+<li>For example, it is reasonable for a row to be categorized as Prequery Results (<code>Section</code> = <code>Prequery Results</code>) when both user input (<code>Query Typed</code>) and autocomplete text (<code>Displayed Name</code>) are null, since the result was generated prior to any user interaction.</li>
+</ul></li>
+</ol>
+<h2 id="data-visualization-and-insight-generation">Data Visualization and Insight Generation</h2>
+<h3 id="user-engagement-by-result-generation-method">User Engagement by Result Generation Method</h3>
+<figure class="source-figure">
+<a href="../assets/p3-4.png" target="_blank" rel="noopener"><img src="../assets/p3-4.png" alt="figure1" width="1310" height="784" loading="lazy"></a>
+</figure>
+<h4 id="analysis"><b>Analysis</b></h4>
+<p>Contrary to expectations, a higher proportion of content views (<code>Action</code> = <code>play</code>) originated from personalized recommendations (<code>Section</code> = <code>Prequery Results</code>) than from direct searches (<code>Section</code> = <code>Title Results</code>).</p>
+<h4 id="insights"><b>Insights</b></h4>
+<ol type="1">
+<li>The recommendation algorithm of the platform may be highly optimized and effective.</li>
+<li>The algorithm responsible for delivering relevant results based on search terms may require improvement.</li>
+<li>Alternatively, it is possible that the desired content is not available in the catalog, indicating a need to expand the content portfolio.</li>
+</ol>
+<h3 id="user-engagement-by-country-and-result-generation-method">User Engagement by Country and Result Generation Method</h3>
+<figure class="source-figure">
+<a href="../assets/p3-5.png" target="_blank" rel="noopener"><img src="../assets/p3-5.png" alt="figure2" width="1311" height="784" loading="lazy"></a>
+</figure>
+<h4 id="analysis-1">Analysis</h4>
+<ul>
+<li>Distinct patterns in user interactions across countries were observed.</li>
+<li>Focusing on cases that led to actual <b>viewing </b>(<code>Action</code> = <code>play</code>):
+<ul>
+<li>In <b>United Arab Emirates (AE)</b>, the proportion of views from <b>automated recommendations (</b><code>Section</code> = <code>Prequery Results</code><b>)</b> was significantly higher than those from mid-search suggestions or post-search results (<code>Section</code> = <code>Suggestion Results</code> or <code>Title Results</code>).</li>
+<li>In <b>India (IN)</b>, most views came from <b>post-search results </b>(<code>Section</code> = <code>Title Results</code>), rather than from automated or mid-search suggestions (<code>Section</code> = <code>Prequery Results</code> or <code>Suggestion Results</code>).</li>
+</ul></li>
+</ul>
+<h4 id="insignts">Insignts</h4>
+<ol type="1">
+<li>Different strategies may be needed for different countries.</li>
+<li>For <b>United Arab Emirates</b>: The disproportionately high reliance of viewers on auto-recommendations suggests that either the search results are suboptimal, in-search suggestions are ineffective, or relevant content is lacking. These issues may indicate a need for <b>improvements in the search algorithm or the content portfolio.</b></li>
+<li>For <b>India</b>: The low reliance of viewers on auto-recommendations may indicate a need to <b>further improve the recommendation algorithm.</b></li>
+</ol>
+<h3 id="user-engagement-patterns-by-hour">User Engagement Patterns by Hour</h3>
+<figure class="source-figure">
+<a href="../assets/p3-6.png" target="_blank" rel="noopener"><img src="../assets/p3-6.png" alt="figure3" width="1271" height="764" loading="lazy"></a>
+</figure>
+<h4 id="analysis-2"><b>Analysis</b></h4>
+<ul>
+<li>Around 15:00–18:00, during late afternoon hours, all types of user interactions (<code>play</code>, <code>select</code>, <code>add</code>) increased, with a particularly high number of plays observed.</li>
+<li>At 09:00, there was a high number of selections, but the number of actual plays was noticeably low.</li>
+</ul>
+<h4 id="insights-1"><b>Insights</b></h4>
+<ol type="1">
+<li><p>The 09:00 interaction pattern may reflect users browsing content <b>during their commute or before school/work</b>, when they have time to explore but not enough to watch. → It may be helpful to <b>improve the recommendation algorithm</b> to provide more relevant suggestions during this time, so users are more likely to return and watch in the afternoon.</p>
+<p>→ One possible approach is to send <b>push notifications during the late-afternoon peak hours</b>, reminding users of the content they selected or added at this time.</p></li>
+<li><p>Since 15:00–18:00 is the peak period for all interactions, selecting, adding, and watching, it’s important to ensure that users can stay on the platform comfortably, perhaps by <b>preparing for increased traffic</b> during this time.</p></li>
+<li><p>The use of the <b>add</b> feature (saving contents for later) is notably low. This suggests that <b>encouraging users to actively utilize the add-to-watchlist function</b> may help reduce friction and improve play rates later when they have more time to watch.</p></li>
+</ol>
+<h3 id="ratio-of-viewing-to-total-user-actions-by-hour">Ratio of Viewing to Total User Actions by Hour</h3>
+<figure class="source-figure">
+<a href="../assets/p3-7.png" target="_blank" rel="noopener"><img src="../assets/p3-7.png" alt="figure4" width="1272" height="764" loading="lazy"></a>
+</figure>
+<h4 id="analysis-3">Analysis</h4>
+<ul>
+<li>The ratio of actual viewing (<code>play</code>) to total user interactions (<code>play</code>, <code>select</code>, <code>add</code>) was analyzed by hour.</li>
+<li><b>09:00 and 21:00–22:00</b> showed notably low ratios, while the late-night hours from <b>23:00 to 02:00</b> had relatively high ratios.</li>
+</ul>
+<h4 id="insights-2"><b>Insights</b></h4>
+<ol>
+<li>
+The low viewing ratio during <b>09:00 and 21:00–22:00</b> may reflect situations where users are actively browsing content but find it difficult to commit to watching, such as during their commute or while preparing for bed.
+</li>
+<li>
+Conversely, the high ratio during the late-night hours (<b>23:00 to 02:00</b>) may indicate that users at this time access the platform with a clear intent to watch.
+</li>
+</ol>
+</article>
+<aside class="case-side"><h3>On this page</h3><div class="case-toc"><a href="#project-overview">Project Overview</a><a href="#data-preprocessing">Data Preprocessing</a><a href="#data-visualization-and-insight-generation">Data Visualization and Insight Generation</a></div><h3 class="case-related-title">Explore more projects</h3><a href="credit-card-churn.html">Credit Card Churn Prediction</a><a href="ecommerce-cohort.html">E-commerce Cohort Analysis</a><a href="retail-seasonality.html">Retail Shopping Seasonality</a></aside></div>
+<div class="wrap case-bottom"><a href="retail-seasonality.html"><small>Previous project</small><strong>Retail Shopping Seasonality</strong></a><a href="lah-simulation.html"><small>Next project</small><strong>LAH MUM-T Simulation</strong></a></div></main>
+<footer><div class="wrap footer"><span>© 2026 Haeun Lee</span><a href="../index.html">Home</a></div></footer><script>const menu=document.querySelector(".menu"),nav=document.querySelector("nav");menu.addEventListener("click",()=>{const active=nav.classList.toggle("open");menu.setAttribute("aria-expanded",String(active))});</script></body></html>

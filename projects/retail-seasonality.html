@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="Investigating seasonal shopping patterns while acknowledging the limitations of synthetic customer data."><title>Retail Shopping Seasonality | Haeun Lee</title><link rel="stylesheet" href="../style.css"></head>
+<body class="case-page">
+<header class="header"><div class="nav wrap"><a href="../index.html" class="brand"><span class="mark">HL<span>.</span></span><span>Haeun Lee</span></a><button class="menu" aria-expanded="false" aria-controls="navlinks">Menu</button><nav id="navlinks"><a href="../index.html#work">Projects</a><a href="../index.html#experience">Experience</a><a href="../index.html#about">About</a><a class="contact-nav" href="../index.html#contact">Contact</a></nav></div></header>
+<main><section class="case-hero"><div class="wrap"><a class="case-back" href="../index.html#work">Back to projects</a><div class="case-heading"><div><p class="overline">RETAIL · TEAM PROJECT</p><h1>Retail Shopping Seasonality</h1><p class="case-lead">Investigating seasonal shopping patterns while acknowledging the limitations of synthetic customer data.</p><div class="hero-actions"><a class="button primary" href="https://github.com/stellahaeunlee/Shopping_Seasonality_Analysis" target="_blank" rel="noopener">View source code</a><a class="button secondary" href="#overview">Read project overview</a></div></div><aside class="case-facts"><h3>Project details</h3><dl><dt>Domain</dt><dd>Retail</dd><dt>Collaboration</dt><dd>Team project</dd><dt>Tools & methods</dt><dd class="tags"><span class="tag">Python</span><span class="tag">Tableau</span><span class="tag">EDA</span></dd></dl></aside></div></div></section>
+<div class="wrap case-body"><article id="overview" class="case-article source-article"><figure class="source-figure">
+<a href="../assets/p2-0.png" target="_blank" rel="noopener"><img src="../assets/p2-0.png" alt="season v1" width="1036" height="590" loading="lazy"></a>
+</figure>
+<h2 id="project-overview">Project Overview</h2>
+<h3 id="data-overview">Data Overview</h3>
+<ul>
+<li>The dataset consists of purchase data of individual customers of a clothing retailer, covering:
+<ul>
+<li>Demographic attributes (e.g., age, gender)</li>
+<li>Product details (e.g., category, size, color)</li>
+<li>Purchase location and season</li>
+<li>Transaction data (e.g., payment method, binary indicator for promotion code usage)</li>
+</ul></li>
+</ul>
+<h3 id="objectives-role">Objectives &amp; Role</h3>
+<div class="source-grid">
+<div class="source-column">
+<h4 id="initial-attempt-data-limitation">🔍 Initial Attempt &amp; Data Limitation</h4>
+<ul>
+<li>We initially explored multiple directions through EDA but didn’t identify any clear or noticeable trends.</li>
+<li>Upon inspection, we realized the original dataset was AI-generated (via ChatGPT), which may account for the overly uniform and synthetic distribution. (see chart on the right).</li>
+</ul>
+<h4 id="refined-objective">🎯 Refined Objective</h4>
+<ul>
+<li>Given the time constraints of the project, we decided not to replace the dataset.</li>
+<li>Instead, we divided the workload by field characteristics that allowed for meaningful segmentation (e.g., demographic-focused, transaction-focused).</li>
+<li>Each team member explored their respective area through external data enrichment, data visualization, and drill-down analysis.</li>
+</ul>
+</div>
+<div class="source-column">
+<figure class="source-figure">
+<a href="../assets/p2-1.png" target="_blank" rel="noopener"><img src="../assets/p2-1.png" alt="kaggle" width="1014" height="460" loading="lazy"></a>
+</figure>
+</div>
+</div>
+<h4 id="my-role">🙋🏻‍♀️ My Role</h4>
+<ul>
+<li>I focused on EDA by state and season, and observed <b>regional differences in seasonal purchasing patterns</b>, which I found intriguing.</li>
+<li>To enrich the analysis, I <b>sourced and integrated</b> U.S. regional climate data and explored seasonality in clothing purchases across different states.</li>
+<li>I used <b>Tableau </b>to <b>visualize regional trends</b> and attempted to identify meaningful seasonal signals from a visual perspective.</li>
+</ul>
+<h2 id="seasonal-and-regional-purchase-analysis">Seasonal and Regional Purchase Analysis</h2>
+<figure class="source-figure">
+<a href="../assets/p2-2.png" target="_blank" rel="noopener"><img src="../assets/p2-2.png" alt="vermont" width="1664" height="773" loading="lazy"></a>
+</figure>
+<h3 id="data-visualization">Data Visualization</h3>
+<ul>
+<li>
+I aggregated seasonal purchase counts across all 50 U.S. states using a <b>pivot table</b> and visualized the results with a <b>heatmap</b>.
+</li>
+<li>
+To capture temporal trends more intuitively, I also supplemented the view with a <b>line chart</b> for multi-dimensional analysis.
+</li>
+<li>
+The visualizations revealed distinct seasonal shopping patterns across states. While some states saw higher purchase volumes during the summer, others peaked in winter. Notably, Vermont exhibited a strong concentration of purchases in the winter season.
+</li>
+</ul>
+<h3 id="hypothesis-generation">Hypothesis Generation</h3>
+<ul>
+<li>Given Vermont’s geographic location in the northernmost part of the U.S., this sparked a hypothesis that <b>climate might play a role in seasonal shopping behavior</b>. This led to further exploration using external weather data.</li>
+</ul>
+<h2 id="regional-climate-and-purchase-behavior-analysis">Regional Climate and Purchase Behavior Analysis</h2>
+<figure class="source-figure">
+<a href="../assets/p2-3.png" target="_blank" rel="noopener"><img src="../assets/p2-3.png" alt="tableau1" width="2389" height="481" loading="lazy"></a>
+</figure>
+<p><figure class="source-figure"><a href="../assets/p2-4.png" target="_blank" rel="noopener"><img src="../assets/p2-4.png" width="2388" height="476" alt="p2-4.png" loading="lazy"></a><figcaption>Tableau dashboard screenshot.</figcaption></figure></p>
+<h3 id="sourcing-integrating-external-data">Sourcing &amp; Integrating External Data</h3>
+<ul>
+<li>Since the original dataset did not contain climate information, I sourced external weather data from NOAA (National Oceanic and Atmospheric Administration), which provides monthly average temperatures by U.S. state.</li>
+<li>I used data from 1991 to 2020 and aggregated monthly temperature records into seasonal averages to align with the original dataset. The aggregation method was based on the <b>mean</b>.</li>
+</ul>
+<h3 id="visualization-using-tableau">Visualization Using Tableau</h3>
+<ul>
+<li>
+Using <b>Tableau</b>, I visualized seasonal trends in both purchase volume and average temperature with <b>Geo Chart</b>.
+</li>
+<li>
+I set the season as a <b>parameter </b>in Tableau to enable interactive selection via a dropdown.
+</li>
+<li>
+However, visual inspection alone did not reveal any strong correlations, prompting me to proceed with a correlation analysis for deeper insight.
+</li>
+</ul>
+<h3 id="correlation-analysis">Correlation Analysis</h3>
+<div class="source-grid">
+<div class="source-column">
+<ul>
+<li>In addition to average temperature, I considered other climate variables that might influence consumer purchasing behavior. As a result, I selected <b>five climate indicators</b> in total and conducted a correlation analysis between each and seasonal purchase counts.
+<ol type="1">
+<li><code>Average Temperature</code></li>
+<li><code>Maximum Temperature</code></li>
+<li><code>Minimum Temperature</code></li>
+<li><code>Daily Temperature Range</code></li>
+<li><code>Season-over-Season Temperature Difference</code>(*)<br />= difference in average temperature from previous season (e.g., Summer – Spring)</li>
+</ol></li>
+<li>For each climate indicator, excluding maximum temperature, at least one state showed a statistically significant correlation (p-value &lt; 0.05) between the indicator and purchase count. (See table on the right.)</li>
+<li>However, when considering all 50 states, no consistent or generalizable relationship between climate metrics and purchase behavior could be established.</li>
+</ul>
+</div>
+<div class="source-column">
+<figure class="source-figure">
+<a href="../assets/p2-5.png" target="_blank" rel="noopener"><img src="../assets/p2-5.png" alt="corr" width="837" height="497" loading="lazy"></a>
+</figure>
+</div>
+</div>
+<h2 id="limitations-and-suggestions-for-improvement">Limitations and Suggestions for Improvement</h2>
+<ul>
+<li>In addition to the uniformity of the dataset mentioned earlier, several limitations and oversights emerged during the course of the analysis.</li>
+<li>Although this study did not yield significant business insights, I identified key limitations and proposed potential improvements. These reflections are expected to contribute to more effective and insightful analyses in the future.</li>
+</ul>
+<hr />
+<p><figure class="source-figure"><a href="../assets/p2-6.png" target="_blank" rel="noopener"><img src="../assets/p2-6.png" width="866" height="193" alt="p2-6.png" loading="lazy"></a><figcaption>Heatmap of Purchase Counts by Season and State <br />– Most sections contain too few data points for robust analysis.</figcaption></figure></p>
+<ol type="1">
+<li><b>Limited Data Volume for Seasonal-State-Level Analysis</b>
+<ul>
+<li><p>The original dataset contains approximately 3,900 rows. When divided across 50 states and 4 seasons, each segment yields an average of fewer than 20 records. This estimate was also confirmed through pivot table aggregation, where some segments even contained as few as 9 records.</p></li>
+<li><p>This limited volume suggests that the data may be insufficient for reliable trend analysis or statistical significance testing.</p>
+<p>➡️ <b>Especially when performing segmentation or subgroup analysis like this, it's even more critical to secure a sufficiently large dataset to ensure meaningful and reliable results.</b></p></li>
+</ul>
+<figure class="source-figure"><a href="../assets/p2-7.png" target="_blank" rel="noopener"><img src="../assets/p2-7.png" width="500" height="250" alt="p2-7.png" loading="lazy"></a><figcaption>Territorial Comparison Between the United States ans South Korea</figcaption></figure></li>
+<li><b>Potential Misalignment in Climate Grouping Approach</b>
+<ul>
+<li><p>The dataset provided only state-level location data. Since I’m based in South Korea, where the country’s small size allows for meaningful climate analysis even at large administrative levels like provinces, I initially assumed that state-based segmentation would suffice.</p></li>
+<li><p>However, as the analysis progressed, I realized that using states as the unit of climate analysis may have been too coarse-grained, given that over half of the U.S. states are geographically larger than South Korea.</p>
+<p>➡️ <b>It is important to consider the characteristics of the subject being analyzed. </b>In this project, a more nuanced understanding of the target country, specifically the geographic scale and climate diversity of the United States, would have been beneficial for conducting meaningful seasonality analysis.</p>
+<p>➡️ In the case of this project, county-level analysis (though county information was not available in the original dataset) would likely have been more appropriate than using states as the unit.</p></li>
+</ul></li>
+<li><b>Unknown Year Range of the Original Dataset</b>
+<ul>
+<li><p>The original dataset did not specify the years in which the purchase data was collected.</p></li>
+<li><p>In the absence of that information, I used NOAA’s 1991–2020 average climate data as a proxy. However, since this does not reflect the exact time period in which the original dataset was collected, it’s understandable that any correlations appeared weak or insignificant.</p>
+<p>➡️ <b>For variables like climate, where anomalies or trends may vary by year or season, it is important to align supporting datasets, such as weather data, with the actual time period in which the primary data was collected.</b></p></li>
+</ul></li>
+</ol>
+</article>
+<aside class="case-side"><h3>On this page</h3><div class="case-toc"><a href="#project-overview">Project Overview</a><a href="#seasonal-and-regional-purchase-analysis">Seasonal and Regional Purchase Analysis</a><a href="#regional-climate-and-purchase-behavior-analysis">Regional Climate and Purchase Behavior Analysis</a><a href="#limitations-and-suggestions-for-improvement">Limitations and Suggestions for Improvement</a></div><h3 class="case-related-title">Explore more projects</h3><a href="credit-card-churn.html">Credit Card Churn Prediction</a><a href="ecommerce-cohort.html">E-commerce Cohort Analysis</a><a href="streaming-engagement.html">Streaming User Engagement</a></aside></div>
+<div class="wrap case-bottom"><a href="ecommerce-cohort.html"><small>Previous project</small><strong>E-commerce Cohort Analysis</strong></a><a href="streaming-engagement.html"><small>Next project</small><strong>Streaming User Engagement</strong></a></div></main>
+<footer><div class="wrap footer"><span>© 2026 Haeun Lee</span><a href="../index.html">Home</a></div></footer><script>const menu=document.querySelector(".menu"),nav=document.querySelector("nav");menu.addEventListener("click",()=>{const active=nav.classList.toggle("open");menu.setAttribute("aria-expanded",String(active))});</script></body></html>

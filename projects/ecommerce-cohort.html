@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="Using two complementary time perspectives to investigate customer retention, churn and revenue."><title>E-commerce Cohort Analysis | Haeun Lee</title><link rel="stylesheet" href="../style.css"></head>
+<body class="case-page">
+<header class="header"><div class="nav wrap"><a href="../index.html" class="brand"><span class="mark">HL<span>.</span></span><span>Haeun Lee</span></a><button class="menu" aria-expanded="false" aria-controls="navlinks">Menu</button><nav id="navlinks"><a href="../index.html#work">Projects</a><a href="../index.html#experience">Experience</a><a href="../index.html#about">About</a><a class="contact-nav" href="../index.html#contact">Contact</a></nav></div></header>
+<main><section class="case-hero"><div class="wrap"><a class="case-back" href="../index.html#work">Back to projects</a><div class="case-heading"><div><p class="overline">E-COMMERCE · PERSONAL PROJECT</p><h1>E-commerce Cohort Analysis</h1><p class="case-lead">Using two complementary time perspectives to investigate customer retention, churn and revenue.</p><div class="hero-actions"><a class="button primary" href="https://github.com/stellahaeunlee/Ecommerce_Cohort_Analysis" target="_blank" rel="noopener">View source code</a><a class="button secondary" href="#overview">Read project overview</a></div></div><aside class="case-facts"><h3>Project details</h3><dl><dt>Domain</dt><dd>E-commerce</dd><dt>Collaboration</dt><dd>Personal project</dd><dt>Tools & methods</dt><dd class="tags"><span class="tag">Python</span><span class="tag">Cohort Analysis</span><span class="tag">Retention</span></dd></dl></aside></div></div></section>
+<div class="wrap case-body"><article id="overview" class="case-article source-article"><figure class="source-figure">
+<a href="../assets/p1-0.png" target="_blank" rel="noopener"><img src="../assets/p1-0.png" alt="cohort v1" width="1033" height="591" loading="lazy"></a>
+</figure>
+<h2 id="project-overview">Project Overview</h2>
+<h3 id="data-overview"><b>Data Overview</b></h3>
+<ul>
+<li>The dataset contains customer-level <b>transaction records collected from an e-commerce platform</b>, including purchase date, quantity, product code, and price.</li>
+<li>The data spans <b>13 months</b> (December 2010 ~ December 2011) and contains approximately 100 purchase records per customer on average.</li>
+</ul>
+<h3 id="objectives"><b>Objectives</b></h3>
+<ul>
+<li>Since purchase timestamps are available and repeat purchases by the same customer are included, a <b>cohort analysis</b> was selected for this study.</li>
+<li>The analysis focuses on the following key elements:
+<ol type="1">
+<li>Visualizing cohort charts by <b>pivoting the X-axis</b> to examine the data from <b>multiple angles</b>:
+<ol type="1">
+<li><b>Cohort month</b>: months since first purchase (0, 1, 2, …)</li>
+<li><b>Calendar month</b>: actual calendar time (e.g., 2010-12, 2011-01, …)</li>
+</ol></li>
+<li>Identifying multiple <b>target metrics</b> through the cohort chart:
+<ol type="1">
+<li><b>Customer retention (repeat visit rate) and churn rate</b></li>
+<li><b>Revenue</b></li>
+</ol></li>
+<li>Exploring <b>individual customer data</b> that cannot be fully explained through cohort-level analysis alone</li>
+</ol></li>
+</ul>
+<h3 id="assumption"><b>Assumption</b></h3>
+<ul>
+<li>A customer's <b>first purchase date</b> is not explicitly labeled in the dataset, so the earliest recorded purchase within the 13-month window is assumed to be the point of first acquisition.</li>
+</ul>
+<h2 id="customer-retention-and-churn-analysis-based-on-cohort-month">Customer Retention and Churn Analysis: Based on Cohort Month</h2>
+<h3 id="definition-of-retention-and-churn-rates"><b>Definition of Retention and Churn Rates</b></h3>
+<ul>
+<li><b>Retention Rate = (Number of customers who made repeat purchases in a given month) / (Number of customers in the cohort’s first month)</b> <i>(This follows the typical concept of "repeat visit rate")</i></li>
+<li><b>Churn Rate = (1 − Retention Rate)</b></li>
+</ul>
+<figure class="source-figure">
+<a href="../assets/p1-1.png" target="_blank" rel="noopener"><img src="../assets/p1-1.png" alt="figure1 2" width="1623" height="531" loading="lazy"></a>
+</figure>
+<h3 id="analysis"><b>Analysis</b></h3>
+<ul>
+<li>I initially set the <b>X-axis to cohort month</b> and visualized the data using a heatmap. However, with this view, it was difficult to identify clear patterns at a glance. (Figures 1 and 2)</li>
+<li>To improve interpretability, we re-plotted the same charts using the <b>calendar month </b>on the X-axis, which revealed more visible trends across diagonals.</li>
+</ul>
+<h2 id="customer-retention-and-churn-analysis-based-on-calendar-month">Customer Retention and Churn Analysis: Based on Calendar Month</h2>
+<figure class="source-figure">
+<a href="../assets/p1-2.png" target="_blank" rel="noopener"><img src="../assets/p1-2.png" alt="figure3 5 ver2" width="2806" height="644" loading="lazy"></a>
+</figure>
+<ul>
+<li>I changed the X-axis to <b>calendar month (year/month)</b>, and additionally visualized the <b>month-over-month change in cohort retention rates</b>. (Figure 5)</li>
+</ul>
+<h3 id="insights-from-month-over-month-retention-changes-figure-5">Insights from Month-over-Month Retention Changes (Figure 5)</h3>
+<div class="legend-swatch">
+<img src="../assets/p1-3.png" alt="red" width="63" height="26" loading="lazy">
+</div>
+<ul>
+<li><b>March, May, and September 2011</b> showed the following:
+<ul>
+<li><p>Excluding (1) the cohorts acquired in the same month (for which MoM change cannot be calculated) and (2) those acquired in the previous month (which always show a drop due to 100% retention in their first month), <b>all other cohorts showed an increase in retention rates compared to the previous month.</b></p></li>
+<li><p><b>November 2011 </b>followed the same pattern except for one cohort, and even that cohort showed only a minimal drop (~−2%).</p>
+<p>➡️ This pattern strongly suggests that the company likely conducted <b>promotional events</b> or <b>discount campaigns</b> during these four months.</p></li>
+</ul></li>
+</ul>
+<div class="legend-swatch">
+<img src="../assets/p1-4.png" alt="blue" width="63" height="26" loading="lazy">
+</div>
+<ul>
+<li><b>June and December 2011</b>: <b>Most cohorts showed a decline in repurchase rates compared to the previous month</b>. <b>December 2011</b>, in particular, saw a significant overall drop. ➡️ This pattern strongly suggests that either <b>internal factors (e.g., corporate scandals, website outages),</b> <b>external factors (e.g., aggressive promotions by competitors)</b>, or both<b> </b>were likely responsible for the drop observed during these two months.</li>
+</ul>
+<h2 id="average-revenue-per-customer-analysis">Average Revenue per Customer Analysis</h2>
+<figure class="source-figure">
+<a href="../assets/p1-5.png" target="_blank" rel="noopener"><img src="../assets/p1-5.png" alt="figure6 8" width="2846" height="635" loading="lazy"></a>
+</figure>
+<ul>
+<li><p>Believing that revenue growth is just as important as, or perhaps the ultimate goal of, repeat purchase analysis, I decided to examine cohort-level revenue performance.</p></li>
+<li><p>Revenue was defined as follows:</p>
+<ul>
+<li><b>Revenue = (Total purchase amount during the period) / (Number of purchasing customers during the period)</b></li>
+</ul></li>
+<li><p>The data was reviewed by both cohort and calendar month, but no consistent trend was observed. (Figures 6 and 7) The increase or decrease in monthly revenue compared to the previous month did not appear consistently across all cohorts, nor did it always align with the fluctuations in repeat purchases analyzed earlier (Figure 8).</p></li>
+<li><p>One noteworthy finding from the revenue analysis is that <b>certain cohorts showed significantly higher average revenue per customer compared to others</b>. (Figures 3 and 6)</p>
+<ul>
+<li>For instance, <b>Cohorts 1 and 2</b> exhibited stronger loyalty, reflected in both <b>retention rate</b> and <b>revenue per customer</b>.</li>
+<li>Interestingly, <b>Cohort 9</b>, which did not stand out in terms of retention rate, showed a notably higher <b>revenue per customer</b>.</li>
+</ul></li>
+</ul>
+<h2 id="in-depth-analysis-of-revenue-per-customer-in-cohort-9">In-Depth Analysis of Revenue per Customer in Cohort 9</h2>
+<div class="source-grid">
+<div class="source-column">
+<ul>
+<li>To further investigate whether Cohort 9’s high revenue per customer was driven by general customer behavior or by a small number of high-value individuals, I aggregated sales by customer and cohort month.</li>
+<li>The result reveals that the unusually high revenue per customer in Cohort 9, particularly the spike across October to December 2011, was almost entirely driven by a single customer (Figure 9). ➡️ This finding underscores the importance of <b>complementing cohort analysis with individual-level analysis</b> to gain insights with greater business value.</li>
+</ul>
+</div>
+<div class="source-column">
+<figure class="source-figure">
+<a href="../assets/p1-6.png" target="_blank" rel="noopener"><img src="../assets/p1-6.png" alt="figure9" width="1772" height="1446" loading="lazy"></a>
+</figure>
+</div>
+</div>
+</article>
+<aside class="case-side"><h3>On this page</h3><div class="case-toc"><a href="#project-overview">Project Overview</a><a href="#customer-retention-and-churn-analysis-based-on-cohort-month">Customer Retention and Churn Analysis: Based on Cohort Month</a><a href="#customer-retention-and-churn-analysis-based-on-calendar-month">Customer Retention and Churn Analysis: Based on Calendar Month</a><a href="#average-revenue-per-customer-analysis">Average Revenue per Customer Analysis</a><a href="#in-depth-analysis-of-revenue-per-customer-in-cohort-9">In-Depth Analysis of Revenue per Customer in Cohort 9</a></div><h3 class="case-related-title">Explore more projects</h3><a href="credit-card-churn.html">Credit Card Churn Prediction</a><a href="retail-seasonality.html">Retail Shopping Seasonality</a><a href="streaming-engagement.html">Streaming User Engagement</a></aside></div>
+<div class="wrap case-bottom"><a href="credit-card-churn.html"><small>Previous project</small><strong>Credit Card Churn Prediction</strong></a><a href="retail-seasonality.html"><small>Next project</small><strong>Retail Shopping Seasonality</strong></a></div></main>
+<footer><div class="wrap footer"><span>© 2026 Haeun Lee</span><a href="../index.html">Home</a></div></footer><script>const menu=document.querySelector(".menu"),nav=document.querySelector("nav");menu.addEventListener("click",()=>{const active=nav.classList.toggle("open");menu.setAttribute("aria-expanded",String(active))});</script></body></html>
