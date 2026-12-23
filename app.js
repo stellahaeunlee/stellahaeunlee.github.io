@@ -9,7 +9,7 @@ function render(){document.querySelector("#project-grid").innerHTML=projects.fil
 render();
 document.querySelectorAll(".filters button").forEach(b=>b.addEventListener("click",()=>{selected=b.dataset.filter;document.querySelectorAll(".filters button").forEach(x=>{x.classList.toggle("selected",x===b);x.setAttribute("aria-pressed",String(x===b))});render()}));
 const engineering=[
-["Real-time Simulation","Professional project",["C++","C#","Unreal Engine","Unity"],"lah-simulation"],
+["LAH MUM-T Simulation","Professional project",["C++","C#","Unreal Engine","Unity"],"lah-simulation"],
 ["Fall Guys Game Clone","Bootcamp project",["C#","Unity"],"fall-guys"],
 ["NARAKA: Bladepoint Game Clone","Bootcamp project",["C#","Unity","AI"],"naraka-ai"],
 ["3D Prototype Modeling Tool","Bootcamp project",["C#","Unity"],"prototype-modeling"],

@@ -1,6 +1,146 @@
 <!DOCTYPE html>
-<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="Professional real-time simulation software development."><title>Real-time Simulation | Haeun Lee</title><link rel="stylesheet" href="../style.css"></head>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="A real-time simulation project in a multi-company collaboration."><title>LAH MUM-T Simulation | Haeun Lee</title><link rel="stylesheet" href="../style.css"></head>
 <body class="case-page">
 <header class="header"><div class="nav wrap"><a href="../index.html" class="brand"><span class="mark">HL<span>.</span></span><span>Haeun Lee</span></a><button class="menu" aria-expanded="false" aria-controls="navlinks">Menu</button><nav id="navlinks"><a href="../index.html#work">Projects</a><a href="../index.html#experience">Experience</a><a href="../index.html#about">About</a><a class="contact-nav" href="../index.html#contact">Contact</a></nav></div></header>
-<main><section class="case-hero"><div class="wrap"><a class="case-back" href="../index.html#engineering">Back to projects</a><div class="case-heading"><div><p class="overline">SIMULATION SOFTWARE · PROFESSIONAL PROJECT</p><h1>Real-time Simulation</h1><p class="case-lead">Professional software engineering experience in real-time simulation and interactive visualization.</p></div><aside class="case-facts"><h3>Project details</h3><dl><dt>Domain</dt><dd>Real-time simulation</dd><dt>Collaboration</dt><dd>Professional project</dd><dt>Tools &amp; methods</dt><dd class="tags"><span class="tag">C++</span><span class="tag">C#</span><span class="tag">Unreal Engine</span><span class="tag">Unity</span></dd></dl></aside></div></div></section><div class="wrap case-body"><article class="case-article source-article"><h2>Project overview</h2><p>At Realtime Visual, I contributed to real-time simulation and visualization software. This work developed my skills in interactive systems, physical modeling, software integration and engineering problem-solving.</p><p>Detailed implementation material and project imagery are omitted from this public portfolio.</p></article></div></main>
+<main><section class="case-hero"><div class="wrap"><a class="case-back" href="../index.html#engineering">Back to projects</a><div class="case-heading"><div><p class="overline">REAL-TIME SIMULATION · PROFESSIONAL PROJECT</p><h1>LAH MUM-T Simulation</h1><p class="case-lead">A real-time simulation project in a multi-company collaboration.</p><div class="hero-actions"><a class="button secondary" href="#overview">Read project overview</a></div></div><aside class="case-facts"><h3>Project details</h3><dl><dt>Domain</dt><dd>Real-time simulation</dd><dt>Collaboration</dt><dd>Professional project</dd><dt>Tools & methods</dt><dd class="tags"><span class="tag">C++</span><span class="tag">C#</span><span class="tag">Unreal Engine</span><span class="tag">Unity</span></dd></dl></aside></div></div></section>
+<div class="wrap case-body"><article id="overview" class="case-article source-article"><h2 id="project-overview">Project Overview</h2>
+<ul>
+<li>I participated in a project to validate the effectiveness of <b>LAH MUM-T (Light Armed Helicopter Manned-Unmanned Teaming)</b> at a company specializing in military simulations, digital twins, and AI technologies.
+<ul>
+<li>Manned-Unmanned Teaming (MUM-T) refers to the collaborative operation of manned (piloted) and unmanned systems (such as UAVs or drones) to accomplish shared mission objectives.</li>
+</ul></li>
+<li>This was a multi-company collaboration project, and my company, as the simulation specialist, was responsible for developing a virtual environment modeled after real combat zones. Using <b>Unreal Engine 5</b>, which leverages <b>C++ for core development,</b> we recreated realistic terrains, aircraft, ground assets, and military personnel to support scenario-based simulation and testing.</li>
+</ul>
+<h2 id="developed-features">Developed Features</h2>
+<p>Due to the nature of the military project, the full integrated system, featuring real military zones, cannot be publicly shared.</p>
+<p>However, I’ve highlighted individual features that I was in charge of developing as prototype versions, which reflect <b>algorithmic thinking, analytical reasoning, and user-friendly UX design</b>, all of which are applicable to the <b>data domain</b>.</p>
+<hr />
+<h3 id="camera-logic-for-designated-area-coverage">Camera Logic for Designated Area Coverage</h3>
+<div class="source-grid">
+<div class="source-column">
+<figure class="source-figure">
+<a href="../assets/p4-0.gif" target="_blank" rel="noopener"><img src="../assets/p4-0.gif" alt="camera logic video 2 cut 2x gif 400" width="400" height="300" loading="lazy"></a>
+</figure>
+</div>
+<div class="source-column">
+<figure class="source-figure">
+<a href="../assets/p4-1.gif" target="_blank" rel="noopener"><img src="../assets/p4-1.gif" alt="camera logic video 2 cut 2 gif" width="400" height="300" loading="lazy"></a>
+</figure>
+</div>
+</div>
+<ul>
+<li>Implemented shooting area recognition based on arbitrary point inputs
+<ul>
+<li>capable of calculating the outermost boundary even when input points are unordered and not aligned in a clockwise or counterclockwise sequence</li>
+</ul></li>
+<li>Developed area coverage logic for both convex and concave shapes</li>
+<li>Developed an algorithm that enables efficient area coverage by identifying the closest point relative to the aircraft’s heading, even within the same designated region</li>
+<li>The shooting path varies depending on factors such as the specified FPS, frame width, resolution, and overlap ratio, even for the same area. Based on these parameters, calculated results such as angular velocity, field of view (FOV), gimbal angle, and estimated completion time are displayed in the UI on the left.</li>
+</ul>
+<h3 id="performance-validation-during-metadata-transmission"><b>Performance validation during metadata transmission</b></h3>
+<p><figure class="source-figure"><a href="../assets/p4-2.png" target="_blank" rel="noopener"><img src="../assets/p4-2.png" width="847" height="411" alt="p4-2.png" loading="lazy"></a><figcaption>(Top two images) Extracting metadata (latitude, longitude, altitude) from all four corners of each frame and visualizing rays from the camera to each corner.<br />(Bottom two images) Extracting metadata only from the two essential corners (top-left and bottom-right) and visualizing rays from the camera to each corner</figcaption></figure></p>
+<figure class="source-figure">
+<a href="../assets/p4-3.png" target="_blank" rel="noopener"><img src="../assets/p4-3.png" alt="4corner 2" width="1160" height="499" loading="lazy"></a>
+</figure>
+<ul>
+<li>During the shooting process for the designated area, it was necessary to transmit metadata for each frame.
+<ul>
+<li>Among the metadata required by external partners were the actual terrain coordinates of each frame’s corners. In Unreal Engine, retrieving such coordinates involves collision-based sampling, which can be relatively performance-intensive.</li>
+<li>The client specified that at least two corners (top-left and bottom-right) must be included per frame. If system load allowed, they preferred metadata for all four corners to be transmitted.</li>
+</ul></li>
+<li>To obtain the corner coordinates using Unreal Engine's collision feature, I first needed to calculate the four frustum vectors of the camera. Since Unreal Engine does not provide this functionality by default, I computed the four frustum vectors using trigonometry.</li>
+<li>To compare the performance impact of extracting four-corner vs. two-corner metadata, I used Unreal Engine’s built-in <b>FPS histogram</b> tool. Considering the slight performance variability inherent to real-time engines, I conducted multiple test runs. Surprisingly, in every case, extracting metadata from all four corners resulted in better performance than extracting only two. This was <b>consistent across average FPS, &gt;90 FPS, and &gt;60 FPS metrics</b>.
+<ul>
+<li>Based on these results, I concluded that sending all four-corner metadata does not degrade performance, and decided to proceed with transmitting the full set of available data.</li>
+</ul></li>
+</ul>
+<h3 id="error-analysis-between-real-and-simulated-terrain">Error Analysis Between Real and Simulated Terrain</h3>
+<figure class="source-figure">
+<a href="../assets/p4-4.png" target="_blank" rel="noopener"><img src="../assets/p4-4.png" alt="image 20240603 021641" width="2689" height="1229" loading="lazy"></a>
+</figure>
+<div class="source-grid">
+<div class="source-column">
+<figure class="source-figure">
+<a href="../assets/p4-5.png" target="_blank" rel="noopener"><img src="../assets/p4-5.png" alt="image 20240603 020914" width="1328" height="855" loading="lazy"></a>
+</figure>
+</div>
+<div class="source-column">
+<figure class="source-figure">
+<a href="../assets/p4-6.png" target="_blank" rel="noopener"><img src="../assets/p4-6.png" alt="image 20240603 020930" width="606" height="855" loading="lazy"></a>
+</figure>
+</div>
+</div>
+<ul>
+<li>The flight plans delivered by other companies to ours were based on real-world geographic coordinates, including latitude, longitude, and altitude. Although our company constructed a simulated battlefield terrain modeled after the actual environment, slight discrepancies were inevitable due to the nature of terrain approximation.</li>
+<li>To validate the accuracy of our simulated terrain, we downloaded real elevation data from the SRTM (Shuttle Radar Topography Mission, NASA EarthData) source and imported it into Unreal Engine as a <b>data table</b>. We then compared the elevation values, collected using Unreal Engine's collision system at each latitude and longitude point, against the real-world data to calculate altitude error.</li>
+<li>The elevation error data calculated within Unreal Engine was exported as a <b>CSV file</b>. In <code>Excel</code>, the data was visualized using a <b>pivot table</b>, structured by latitude (vertical) and longitude (horizontal), with <b>conditional formatting</b> applied to highlight points that exceeded the defined error threshold. Additionally, <code>Python</code> scripts were used to analyze the data through <b>distribution and box plots</b>.
+<ul>
+<li>From both analyses, we found that most errors were within the acceptable threshold (30 meters), and that the majority of larger discrepancies occurred not in the central battlefield area but near the outer boundaries of the map. These results supported the conclusion that the simulated terrain is sufficiently accurate and valid for use.</li>
+</ul></li>
+</ul>
+<h3 id="prototype-testing-tool-for-scenario-validation">Prototype Testing Tool for Scenario Validation</h3>
+<div class="source-grid">
+<div class="source-column">
+<figure class="source-figure">
+<a href="../assets/p4-7.png" target="_blank" rel="noopener"><img src="../assets/p4-7.png" alt="compressed scenario tool" width="2048" height="1239" loading="lazy"></a>
+</figure>
+</div>
+<div class="source-column">
+<figure class="source-figure">
+<a href="../assets/p4-8.png" target="_blank" rel="noopener"><img src="../assets/p4-8.png" alt="image 20240207 005551" width="2104" height="1266" loading="lazy"></a>
+</figure>
+</div>
+</div>
+<div class="source-grid">
+<div class="source-column">
+<figure class="source-figure">
+<a href="../assets/p4-9.png" target="_blank" rel="noopener"><img src="../assets/p4-9.png" alt="image 20240214 092339" width="1937" height="1276" loading="lazy"></a>
+</figure>
+</div>
+<div class="source-column">
+<figure class="source-figure">
+<a href="../assets/p4-10.png" target="_blank" rel="noopener"><img src="../assets/p4-10.png" alt="image 20240214 092357" width="1945" height="1287" loading="lazy"></a>
+</figure>
+</div>
+<div class="source-column">
+<figure class="source-figure">
+<a href="../assets/p4-11.png" target="_blank" rel="noopener"><img src="../assets/p4-11.png" alt="image 20240214 092426" width="1924" height="1270" loading="lazy"></a>
+</figure>
+</div>
+</div>
+<div class="source-grid">
+<div class="source-column">
+<figure class="source-figure">
+<a href="../assets/p4-12.png" target="_blank" rel="noopener"><img src="../assets/p4-12.png" alt="image 20240216 012252" width="851" height="739" loading="lazy"></a>
+</figure>
+</div>
+<div class="source-column">
+<figure class="source-figure">
+<a href="../assets/p4-13.png" target="_blank" rel="noopener"><img src="../assets/p4-13.png" alt="image 20240216 012527" width="762" height="747" loading="lazy"></a>
+</figure>
+</div>
+<div class="source-column">
+<figure class="source-figure">
+<a href="../assets/p4-14.png" target="_blank" rel="noopener"><img src="../assets/p4-14.png" alt="image 20240216 012532" width="718" height="745" loading="lazy"></a>
+</figure>
+</div>
+</div>
+<ul>
+<li>To support fast scenario prototyping, I developed a tool that allows users to easily place, move, or delete battlefield objects in a 2D overview interface.</li>
+<li>All objects placed in the 2D view can also be examined in a 3D environment, where users can fine-tune their positions and orientations using <b>interactive transform handles</b>, which visualize the X, Y, and Z axes.</li>
+</ul>
+<h3 id="behavior-tree-design-for-a-aircraft-formation-and-multi-client-environment-implementation">Behavior tree design for a aircraft formation and multi-client environment implementation</h3>
+<figure class="source-figure">
+<a href="../assets/p4-15.jpg" target="_blank" rel="noopener"><img src="../assets/p4-15.jpg" alt="240118 All" width="4000" height="3000" loading="lazy"></a>
+</figure>
+<ul>
+<li>Unlike the lead aircraft, which is directly controlled by user input, the wingmen operate in response to the lead’s flight behavior and issued commands.
+<ul>
+<li>To reflect this logic, I designed a <b>behavior tree</b> for the wingmen that responds dynamically to the <b>state </b>of the lead aircraft, and implemented corresponding <b>physical movements</b>.</li>
+</ul></li>
+<li>In response to the client’s request to enable users to view and control different units, I built a <b>multiplayer environment</b> using Unreal Engine’s <b>listen server</b>. This setup allows users to join the battlefield as either the manned lead aircraft or as one of the unmanned units.</li>
+</ul>
+</article>
+<aside class="case-side"><h3>On this page</h3><div class="case-toc"><a href="#project-overview">Project Overview</a><a href="#developed-features">Developed Features</a></div><h3 class="case-related-title">Explore more projects</h3><a href="fall-guys.html">Fall Guys Game Clone</a><a href="naraka-ai.html">NARAKA: Bladepoint Game Clone</a><a href="prototype-modeling.html">3D Prototype Modeling Tool</a><a href="gather-town.html">Gather Town Clone</a><a href="virtual-playground.html">Virtual Playground for Kids</a></aside></div>
+<div class="wrap case-bottom"><a href="streaming-engagement.html"><small>Previous project</small><strong>Streaming User Engagement</strong></a><a href="fall-guys.html"><small>Next project</small><strong>Fall Guys Game Clone</strong></a></div></main>
 <footer><div class="wrap footer"><span>© 2026 Haeun Lee</span><a href="../index.html">Home</a></div></footer><script>const menu=document.querySelector(".menu"),nav=document.querySelector("nav");menu.addEventListener("click",()=>{const active=nav.classList.toggle("open");menu.setAttribute("aria-expanded",String(active))});</script></body></html>
