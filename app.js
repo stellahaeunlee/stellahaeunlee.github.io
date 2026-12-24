@@ -9,14 +9,14 @@ function render(){document.querySelector("#project-grid").innerHTML=projects.fil
 render();
 document.querySelectorAll(".filters button").forEach(b=>b.addEventListener("click",()=>{selected=b.dataset.filter;document.querySelectorAll(".filters button").forEach(x=>{x.classList.toggle("selected",x===b);x.setAttribute("aria-pressed",String(x===b))});render()}));
 const engineering=[
-["LAH MUM-T Simulation","Professional project",["C++","C#","Unreal Engine","Unity"],"lah-simulation","assets/p4-5.png","Distribution of altitude errors from simulation terrain validation","assets/p4-0.gif","chart"],
+["LAH MUM-T Simulation","Professional project",["C++","C#","Unreal Engine","Unity"],"lah-simulation","assets/p4-5.png","Distribution of altitude errors from simulation terrain validation","assets/p4-0.gif","chart","assets/p4-6.png"],
 ["Fall Guys Game Clone","Bootcamp project",["C#","Unity"],"fall-guys","assets/thumbnails/fall-guys.jpg","Original YouTube demo thumbnail showing the game and recreation"],
 ["NARAKA: Bladepoint Game Clone","Bootcamp project",["C#","Unity","AI"],"naraka-ai","assets/thumbnails/naraka.png","Still from the original gameplay and AI demonstration","assets/p6-0.gif","gameplay"],
 ["3D Prototype Modeling Tool","Bootcamp project",["C#","Unity"],"prototype-modeling","assets/p7-0.png","Original 3D modeling tool interface"],
 ["Gather Town Clone","Bootcamp project",["C#","Unity"],"gather-town","assets/thumbnails/gather-town.jpg","Original YouTube demo thumbnail of the virtual environment"],
 ["Virtual Playground for Kids","Bootcamp project",["C#","Unity"],"virtual-playground","assets/p9-0.png","Original virtual playground project image"]
 ];
-document.querySelector("#engineering-grid").innerHTML=engineering.map(([name,kind,tags,url,thumb,alt,motion,fit])=>`<a class="engineering-card" href="projects/${url}.html"><div class="engineering-thumb ${fit || ""}"><img src="${thumb}" alt="${alt}" loading="lazy" decoding="async"${motion ? ` data-motion="${motion}" data-still="${thumb}"` : ""}></div><div class="engineering-card-body"><small>${kind}</small><h3>${name}</h3><div class="tags">${tags.map(t=>`<span class="tag">${t}</span>`).join("")}</div><span class="text-link" style="align-self:flex-start">View project</span></div></a>`).join("");
+document.querySelector("#engineering-grid").innerHTML=engineering.map(([name,kind,tags,url,thumb,alt,motion,fit,secondThumb])=>`<a class="engineering-card" href="projects/${url}.html"><div class="engineering-thumb ${fit || ""}"><img src="${thumb}" alt="${alt}" loading="lazy" decoding="async"${motion ? ` data-motion="${motion}" data-still="${thumb}"` : ""}>${secondThumb ? `<img src="${secondThumb}" alt="Box plot of altitude errors" loading="lazy" decoding="async">` : ""}</div><div class="engineering-card-body"><small>${kind}</small><h3>${name}</h3><div class="tags">${tags.map(t=>`<span class="tag">${t}</span>`).join("")}</div><span class="text-link" style="align-self:flex-start">View project</span></div></a>`).join("");
 // Static previews keep the grid calm. Animate original GIFs only on hover.
 const motionPreference=window.matchMedia("(hover: hover) and (prefers-reduced-motion: no-preference)");
 document.querySelectorAll(".engineering-card img[data-motion]").forEach(img=>{
