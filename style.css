@@ -27,3 +27,9 @@
 
 /* Profile identity and compact education/experience presentation. */
 .profile-mark{display:block;object-fit:cover;object-position:center;padding:0;flex-shrink:0;letter-spacing:normal}.mark.profile-mark{width:43px;height:43px;border-radius:9px}.tinybrand.profile-mark{width:38px;height:38px;border-radius:8px}.school-icon.cmu,.school-icon.snu{background:transparent;width:52px;min-width:52px;height:52px;max-width:52px;padding:0;flex-shrink:0}.school-icon.cmu img{mix-blend-mode:multiply;border-radius:0}.credential>div{min-width:0}.timeline article{grid-template-columns:minmax(0,1fr);gap:0}.brand>span{white-space:nowrap}@media(max-width:360px){.brand{font-size:14px;gap:8px}.mark.profile-mark{width:36px;height:36px}}
+
+/* Match the visible seal sizes; keep the original CMU image and improve contrast. */
+.school-icon.cmu img{transform:scale(1.12);filter:contrast(1.35) saturate(1.12);image-rendering:auto}
+/* Center the diagram after removing its decorative title row. */
+.hero-visual{align-self:stretch;justify-content:center}.hero-visual .orbit{margin:auto;flex:0 0 auto}.hero-visual .visual-bottom{flex:none;margin-top:12px}
+@media(max-width:650px){.hero-visual .orbit{margin:auto}.hero-visual .visual-bottom{margin-top:8px}}
